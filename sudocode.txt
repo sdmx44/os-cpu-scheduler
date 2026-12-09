@@ -1,0 +1,17 @@
+simulate:
+1- check the time to see who arrived
+2- collect who arrive in a list
+3- pick the first piriority
+4- if two with the same piriority; use the SJF.
+5- increase the time by the burst time.
+5- loop from 1
+
+print:
+1. The sequence of served processes.
+2. A Gantt Chart showing the execution order and time intervals.
+3. For each process:
+    a. Completion Time (CT)
+    b. Turnaround Time (TAT)
+    c. Waiting Time (WT)
+4. The Average Waiting Time.
+5. The Average Turnaround Time

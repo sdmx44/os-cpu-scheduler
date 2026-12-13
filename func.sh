@@ -24,7 +24,7 @@ read_number() {
     local value
 
     while true; do
-        read -rp "$prompt" value || return 1
+        read -erp "$prompt" value || return 1
 
         if [[ $value =~ ^[0-9]+$ ]] && ((value >= min)); then
             # shellcheck disable=SC2034

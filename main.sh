@@ -7,7 +7,7 @@ declare -a processes_list
 help
 
 while true; do
-    read -rp "scheduler> " cmd || break
+    read -erp "scheduler> " cmd || break
 
     case "$cmd" in
         help|'?'|h)

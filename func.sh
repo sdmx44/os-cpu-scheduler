@@ -15,6 +15,27 @@ EOF
 
 
 
+read_number() {
+    # shellcheck disable=SC2034
+    local -n array_ref="$1"
+    local key="$2"
+    local prompt="$3"
+    local min="$4"
+    local value
+
+    while true; do
+        read -rp "$prompt" value || return 1
+
+        if [[ $value =~ ^[0-9]+$ ]] && ((value >= min)); then
+            # shellcheck disable=SC2034
+            array_ref["$key"]=$value
+            return 0
+        fi
+
+        echo "Please enter a valid number (>= $min)."
+    done
+}
+
 read_process() {
     # shellcheck disable=SC2034
     local -n process_ref="$1"
@@ -23,7 +44,7 @@ read_process() {
 
     while true; do
         used=false
-        read -rp "Enter process ID: " id
+        read -rp "Enter process ID: " id || return 1
 
         for process_name in "${processes_list[@]}"; do
             local -n existing_process="$process_name"
@@ -38,6 +59,7 @@ read_process() {
         done
 
         if [[ $used == false ]]; then
+            # shellcheck disable=SC2034
             process_ref[ID]=$id
             break
         fi
@@ -45,9 +67,9 @@ read_process() {
         echo "This ID is already used. Please enter another one."
     done
 
-    read -rp "Enter arrival time: " "process_ref[AT]"
-    read -rp "Enter burst time: " "process_ref[BT]"
-    read -rp "Enter priority: " "process_ref[PR]"
+    read_number process_ref AT "Enter arrival time: " 0 || return 1
+    read_number process_ref BT "Enter burst time: " 1 || return 1
+    read_number process_ref PR "Enter priority: " 0 || return 1
 }
 
 add_process() {
@@ -55,7 +77,11 @@ add_process() {
 
     declare -gA "$process_name"
 
-    read_process "$process_name"
+    if ! read_process "$process_name"; then
+        unset "$process_name"
+        echo "Process not added."
+        return 1
+    fi
 
     processes_list+=("$process_name")
 

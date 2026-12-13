@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 
-source ./func.sh
+source "$(dirname "${BASH_SOURCE[0]}")/func.sh"
 
 declare -a processes_list
 
 help
 
 while true; do
-    read -rp "scheduler> " cmd
+    read -rp "scheduler> " cmd || break
 
     case "$cmd" in
         help|'?'|h)
@@ -15,7 +15,7 @@ while true; do
             ;;
 
         add|'a')
-            add_process "${#processes_list[@]}"
+            add_process
             ;;
 
         run|'r')
